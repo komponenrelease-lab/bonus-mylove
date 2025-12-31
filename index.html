@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Journey: Ricca & Yosua</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS / GAYA TAMPILAN --- */
+        :root {
+            --primary-color: #8e5b5b; /* Merah hati lembut */
+            --bg-color: #fcf5f3; /* Krem pink muda */
+            --text-color: #4a4a4a;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Lora', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5em;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            background: linear-gradient(rgba(255,255,255,0.6), rgba(252, 245, 243, 1));
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        /* Video Background untuk Hero */
+        .hero-video-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.3; /* Agar teks terbaca */
+            filter: blur(2px);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.9);
+            animation: fadeInDown 2s ease;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+            animation: fadeInUp 2s ease;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+        }
+
+        /* Story Sections */
+        .story-section {
+            background-color: var(--card-bg);
+            padding: 20px 0 40px 0;
+            margin-bottom: 60px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(142, 91, 91, 0.1);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+            position: relative;
+        }
+
+        .story-section.muncul {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .video-frame {
+            width: 100%;
+            height: 400px; /* Tinggi tetap agar rapi */
+            overflow: hidden;
+            background-color: #000;
+            margin-bottom: 20px;
+            position: relative;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+
+        .video-frame video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Agar video mengisi frame tanpa gepeng */
+            display: block;
+        }
+
+        .story-date {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            font-family: sans-serif;
+            letter-spacing: 1px;
+            transform: translateY(-50%); /* Efek menimpa batas video */
+        }
+
+        /* Bagian Penutup */
+        .final-tribute {
+            padding: 50px 30px;
+            margin: 50px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(142, 91, 91, 0.2);
+        }
+
+        .final-tribute p.poetic {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Audio Player Stylized */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255,255,255,0.8);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .music-control p {
+            margin: 0;
+            padding: 0;
+            font-size: 0.8rem;
+        }
+        
+        audio {
+            height: 30px;
+            width: 150px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        @keyframes fadeInDown {
+            from {opacity: 0; transform: translateY(-30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeInUp {
+            from {opacity: 0; transform: translateY(30px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="music-control">
+        <p>🎵 Backsound:</p>
+        <audio controls autoplay loop>
+            <source src="musik.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section class="hero">
+        <video class="hero-video-bg" autoplay muted loop playsinline>
+            <source src="video5.mp4" type="video/mp4">
+        </video>
+        
+        <h1>Perjalanan Kita</h1>
+        <p class="subtitle">Ricca & Yosua</p>
+        <p>Setiap detik yang terekam adalah bukti kasih sayang Tuhan dan cinta kita yang terus bertumbuh.</p>
+        <div class="scroll-hint">Scroll ke bawah untuk memutar kenangan ❤️</div>
+    </section>
+
+    <div class="container">
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video1.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">September 2023</span></div>
+            <h2>Awal yang Tenang</h2>
+            <p>Seperti pemandangan di pagi itu, hadirmu membawa ketenangan. Kita belajar bahwa bahagia bisa sesederhana menikmati secangkir kehangatan dan keindahan alam berdua.</p>
+        </section>
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video2.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">Desember 2023</span></div>
+            <h2>Menatap Keseriusan</h2>
+            <p>Di balik setelan jas dan gaun indah ini, ada dua hati yang sedang memantapkan niat. Kita bersiap, merapikan diri, bukan hanya untuk kamera, tapi untuk masa depan.</p>
+        </section>
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video3.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">Januari 2024</span></div>
+            <h2>Melangkah Seirama</h2>
+            <p>Jalanan kota menjadi saksi langkah kaki kita. Dunia terasa milik berdua saat kita berjalan beriringan, saling melengkapi gaya dan cerita satu sama lain.</p>
+        </section>
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video4.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">Mei 2024</span></div>
+            <h2>Genggaman & Canda</h2>
+            <p>Tak perlu hal mewah. Cukup genggaman tanganmu dan tawa renyah saat kita bercanda di sela hari. Momen-momen kecil inilah yang membuatku sadar, aku tak ingin melepaskanmu.</p>
+        </section>
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video5.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">The Holy Matrimony</span></div>
+            <h2>Janji Suci</h2>
+            <p>Hari di mana langit dan bumi menjadi saksi. Di altar Tuhan, "Aku" dan "Kamu" melebur menjadi "Kita". Air mata haru dan doa restu mengiringi awal bahtera rumah tangga kita.</p>
+        </section>
+
+        <section class="story-section">
+            <div class="video-frame">
+                <video autoplay muted loop playsinline>
+                    <source src="video6.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div style="text-align: center;"><span class="story-date">Babak Baru</span></div>
+            <h2>Keajaiban Kecil</h2>
+            <p>Dan inilah bukti cinta kita. Detak jantung kecil yang terdengar di layar itu adalah harapan terbesar kita. Tahun berganti, dan sebentar lagi kita akan menyambut malaikat kecil. Terima kasih sudah menjadi ibu yang kuat.</p>
+        </section>
+
+        <section class="final-tribute story-section">
+            <h2>Selamanya...</h2>
+            <p class="poetic">
+                Terima kasih, Sayang.<br>
+                Dari tatapan pertama, janji di altar,<br>
+                hingga menanti buah hati.<br>
+                Perjalanan ini indah karena bersamamu.<br><br>
+                I love you, Ricca.<br>
+                - Yosua -
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Made with Love ❤️ 2025-2026 Story.</p>
+    </footer>
+
+    <script>
+        // --- SCRIPT EFEK SCROLL ---
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('muncul');
+                    
+                    // Fitur tambahan: Memastikan video play saat masuk layar
+                    const video = entry.target.querySelector('video');
+                    if(video) {
+                        video.play().catch(e => console.log("Autoplay dicegah browser, perlu interaksi user."));
+                    }
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.story-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Fallback untuk autoplay video di iOS/Android hemat data
+        document.body.addEventListener('click', () => {
+            document.querySelectorAll('video').forEach(vid => {
+                vid.play();
+            });
+        }, { once: true });
+    </script>
+
+</body>
+</html>
